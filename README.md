@@ -1,5 +1,7 @@
 # 本地经验库 · 骨架
 
+[English](README.en.md) | 中文
+
 > **参考实现（MVP）**：[youyang145/local-experience-kb-mvp](https://github.com/youyang145/local-experience-kb-mvp)
 > **DSH 插件**：[youyang145/dsh-plugin-local-kb](https://github.com/youyang145/dsh-plugin-local-kb)
 > 那边是能跑的代码；这个仓库是设计与规范。
