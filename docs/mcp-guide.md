@@ -16,7 +16,7 @@ content-type: application/json
 ```
 
 - 只支持 POST；GET 返回 405；
-- JSON-RPC 2.0，协议版本 `2024-11-05`，`specVersion: "1.0"`。
+- JSON-RPC 2.0，协议版本 `2024-11-05`，`specVersion: "1.2"`。
 
 ## 2. 三步连上
 
@@ -40,8 +40,8 @@ Mcp-Session-Id: mcp-xxxxxxxx
 {
   "result": {
     "protocolVersion": "2024-11-05",
-    "serverInfo": { "name": "local-experience-kb", "version": "0.15.x" },
-    "specVersion": "1.0",
+    "serverInfo": { "name": "local-experience-kb", "version": "0.7.0" },
+    "specVersion": "1.2",
     "readOnly": false,
     "writeScope": "只写「待分区」收件箱与「待拍板」队列，不写主库",
     "instructions": "……你的连接编号：E-001……库的目录：……"

@@ -11,7 +11,7 @@
 | 端点 | `POST http://127.0.0.1:7788/mcp` |
 | 编码 | JSON-RPC 2.0，`content-type: application/json` |
 | 协议版本 | MCP `2024-11-05` |
-| 规范版本 | `specVersion: "1.2"`（随本文档走；1.1 增加 `kb_read`，1.2 增加 `kb_deep`） |
+| 规范版本 | `specVersion: "1.2"`（随本文档走；1.1 增加 `kb_read`，1.2 增加 `kb_deep`；`mode` / `concurrency` 为 1.2 后的向后兼容可选参数） |
 | 网络 | 参考实现默认只监听 `127.0.0.1`；局域网/公网由宿主自行部署与鉴权（D-040） |
 
 ## 会话
@@ -28,14 +28,15 @@ MCP 开关默认关闭；关闭时 **POST 请求返回 403**。非 POST 请求�
 
 `initialize` 的 `result.instructions` 是运行时规矩，每次连接下发一次，至少包含：
 
-1. 什么时候查（技术问题/排错），闲聊不查，零命中用自己的知识答并说明来源；
+1. 什么时候查：项目事实（版本、设计、参数、进度、决定、坑、测试结果）先查库，技术问题/排错也先查；闲聊不查，零命中用自己的知识答并说明来源；
 2. 三级读取：本段索引 → `kb_consult` 简介 → `kb_read` 正文（最多 3 条）；
 3. 写入边界：只进收件箱/待拍板，主库由人；
 4. 分区用两级「分区/主题」；`待分区` 不是家；
 5. 经验要写清 `claim` / `scope` / `limits`，转正/推翻只能建议；
 6. 会话头 `Mcp-Session-Id` 与自检方法（`kb_index` 返回块数）；
 7. 先判类型：默认写知识；经验只能人建，AI 只记账/提名；
-8. 只有索引查不到、或明确找附件/文件时，才用 `kb_deep`；普通文本问题不要用。
+8. 只有索引查不到、或明确找附件/文件时，才用 `kb_deep`；普通文本问题不要用；
+9. 引用：实际用了 `kb_consult` / `kb_read` 的命中时，保留工具返回的来源（id + 链接）；没用到不要贴，不许编造。
 
 完整规则见 [分区与写入规范](../分区与写入规范.md)。
 
@@ -45,7 +46,7 @@ MCP 开关默认关闭；关闭时 **POST 请求返回 403**。非 POST 请求�
 
 DSH 插件在契约之外另有 `kb_record`（宿主侧记账），所以插件显示 7 个工具；MCP 端点仍是这 6 个。
 
-每个工具都带 MCP nnotations：eadOnlyHint / destructiveHint / idempotentHint / openWorldHint。读工具（consult/deep/index/read）是只读；stage/recommend 非只读、非破坏性；所有工具都不访问外网（openWorldHint: false）。
+每个工具都带 MCP annotations：`readOnlyHint` / `destructiveHint` / `idempotentHint` / `openWorldHint`。读工具（consult/deep/index/read）是只读；stage/recommend 非只读、非破坏性；所有工具都不访问外网（openWorldHint: false）。
 
 ### `kb_consult`
 
@@ -55,7 +56,7 @@ DSH 插件在契约之外另有 `kb_record`（宿主侧记账），所以插件�
 { "name": "kb_consult", "arguments": { "query": "BOM 启动失败", "limit": 5 } }
 ```
 
-返回文本：判定（查库/不查）+ 索引摘要 + 命中列表。
+返回文本：判定（查库/不查）+ 索引摘要 + 命中列表。命中时附可复制的引用块（id + 面板链接），模型实际用到哪条才保留哪条。
 零命中时给两种提示之一：
 
 - 有相近分区：`没有命中。最接近的分区是「…」，可能只是换了措辞…`
@@ -63,10 +64,10 @@ DSH 插件在契约之外另有 `kb_record`（宿主侧记账），所以插件�
 
 ### `kb_deep`
 
-文件级深扫：索引查不到、或要找附件/文件时用。四方向互助补全扫 `blocks/`，比 `kb_consult` 慢；默认不调用。
+文件级深扫：索引查不到、或要找附件/文件时用。多起点互助补全扫 `blocks/`，比 `kb_consult` 慢；默认不调用。
 
 ```json
-{ "name": "kb_deep", "arguments": { "query": "设计稿 附件", "limit": 5, "complete": false } }
+{ "name": "kb_deep", "arguments": { "query": "设计稿 附件", "limit": 5, "complete": false, "mode": "auto" } }
 ```
 
 | 参数 | 必填 | 说明 |
@@ -74,6 +75,10 @@ DSH 插件在契约之外另有 `kb_record`（宿主侧记账），所以插件�
 | `query` | 是 | 关键词或文件线索 |
 | `limit` | 否 | 最多几条，默认 5 |
 | `complete` | 否 | `true` 扫完再返回；`false` 按预算提前停（默认） |
+| `mode` | 否 | `auto` / `forward` / `reverse` / `middle` / `binary` / `random`；默认 `auto` |
+| `concurrency` | 否 | 1–8；不填按设备自动 |
+
+`mode` 和 `concurrency` 是向后兼容的可选参数；不传时行为与 v1.2 一致。`auto` 会按 CPU、文件量、平均文件大小和可用内存选策略。
 
 返回文本：命中条数、覆盖率、是否完整、命中列表。
 预算到但没扫完时必须标"未扫完"，**不许当作完整结果**。
