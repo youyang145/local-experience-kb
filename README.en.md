@@ -93,7 +93,7 @@ MCP endpoint exposes 6 tools.
 |---|---|---|
 | Skeleton spec | `spec-v1.2` | MCP tool contract `specVersion: 1.2` |
 | Reference implementation | `v0.8.0` | 66 library tests |
-| DSH plugin | `v0.20.0` | 7 tools + per-turn index + official desktop K |
+| DSH plugin | `v0.20.1` | 7 tools + per-turn index + official desktop K + `/kb-refresh` |
 
 ## Boundaries
 
