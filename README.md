@@ -29,8 +29,8 @@
 | 层 | 当前版本 | 对齐什么 |
 |---|---|---|
 | 骨架规范 | `spec-v1.2` | MCP 工具契约 `specVersion: 1.2`（含 `kb_read` / `kb_deep`） |
-| 参考实现 | `v0.7.0` | 63 项库测试 + 12 项端到端检查 |
-| DSH 插件 | `v0.19.0` | 7 个工具 + 每轮索引注入 |
+| 参考实现 | `v0.8.0` | 66 项库测试 + 12 项端到端检查 |
+| DSH 插件 | `v0.20.0` | 7 个工具 + 每轮索引注入 + 官方桌面端 K |
 
 实现版本只说明"这一版验过规范"；**照哪一版实现，以骨架 tag `spec-v1.2` 为准**。改契约就升 `specVersion`，并补一个骨架 tag。
 
@@ -128,13 +128,13 @@ MCP 给其他 Agent 留了入口：能查、能往收件箱投材料、能提建
 
 ## 做到哪一步
 
-参考实现已经能跑：存块、检索、经验记账、提议与拍板、面板界面、MCP 接入、深扫流式，**63 项测试通过**。代码在 [local-experience-kb-mvp](https://github.com/youyang145/local-experience-kb-mvp) 公开。
+参考实现已经能跑：存块、检索、经验记账、提议与拍板、面板界面、MCP 接入、深扫流式，**66 项测试通过**。代码在 [local-experience-kb-mvp](https://github.com/youyang145/local-experience-kb-mvp) 公开。
 
 阶段简称：`R0` 存储与检索跑通，`M1`/`M2` 经验块与共判，`P1`/`P2` 知识类型与两级分区。
 
 ## 验证（不是只写文档）
 
-- **测试**：63 项库测试 + 12 项端到端检查；
+- **测试**：66 项库测试 + 12 项端到端检查；
 - **真实使用指标：尚未采集。** 重复犯错率、反例命中次数、零命中率都还没有数据；下面的合成基准只说明规模边界，不是有效性证明；
 - **规模边界**（2026-11-21，合成数据，`node scripts/bench-search.mjs`）：
 
@@ -202,4 +202,3 @@ Mem0、Zep、Letta、MemGuard 都在做 agent memory。这套骨架的差别在�
 - **代码**：不在这个仓库，在两个配套仓：
   - [local-experience-kb-mvp](https://github.com/youyang145/local-experience-kb-mvp)：Apache-2.0；
   - [dsh-plugin-local-kb](https://github.com/youyang145/dsh-plugin-local-kb)：Apache-2.0。
-

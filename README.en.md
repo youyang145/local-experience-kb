@@ -71,7 +71,7 @@ Requirements: Node.js **>= 22.13.0**.
 ```bash
 git clone https://github.com/youyang145/local-experience-kb-mvp
 cd local-experience-kb-mvp
-npm test        # 63 library tests
+npm test        # 66 library tests
 npm run serve   # local panel on http://127.0.0.1:7788
 ```
 
@@ -89,8 +89,8 @@ MCP endpoint exposes 6 tools.
 | Layer | Version | What it aligns with |
 |---|---|---|
 | Skeleton spec | `spec-v1.2` | MCP tool contract `specVersion: 1.2` |
-| Reference implementation | `v0.7.0` | 63 library tests |
-| DSH plugin | `v0.19.0` | 7 tools + per-turn index injection |
+| Reference implementation | `v0.8.0` | 66 library tests |
+| DSH plugin | `v0.20.0` | 7 tools + per-turn index + official desktop K |
 
 ## Boundaries
 
