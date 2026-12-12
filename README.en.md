@@ -17,6 +17,9 @@ implementation and the DSH adapter live in separate repositories.
 > a second host implementation is still missing. It is not production-ready and has
 > no real-world usage metrics yet.
 
+> **Current primary host:** the official DSH desktop app `0.3.0-rc.1`, through
+> `dsh-plugin-local-kb`. The skeleton itself stays host-agnostic.
+
 ## Three roles, kept separate
 
 | Role | What it is | Who owns it |
